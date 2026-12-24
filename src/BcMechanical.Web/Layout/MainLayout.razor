@@ -1,0 +1,34 @@
+@inherits LayoutComponentBase
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="/" aria-label="B.C. Mechanical home">
+            <img src="images/logo.png" alt="" />
+            <span><strong>B.C. Mechanical</strong><small>Commercial · Industrial · Institutional</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
+            <NavLink href="projects">Projects</NavLink>
+            <NavLink href="examples">Our work</NavLink>
+            <NavLink href="contact">Contact</NavLink>
+        </nav>
+        <a class="header-call" href="tel:8773505335"><span>Talk with our team</span><strong>877-350-5335</strong></a>
+    </div>
+</header>
+
+<main id="main-content">
+    @Body
+</main>
+
+<footer class="site-footer">
+    <div class="footer-main">
+        <a class="brand footer-brand" href="/">
+            <img src="images/logo.png" alt="" />
+            <span><strong>B.C. Mechanical, Inc.</strong><small>Quality is our Signature</small></span>
+        </a>
+        <p>Mechanical contracting, service and repair<br />for Michigan and Indiana.</p>
+        <div class="footer-links"><a href="projects">Projects</a><a href="examples">Our work</a><a href="contact">Contact</a></div>
+        <a class="footer-phone" href="tel:8773505335">877-350-5335 <span>↗</span></a>
+    </div>
+    <div class="footer-bottom"><span>© @DateTime.Now.Year B.C. Mechanical, Inc.</span><span>Serving Michigan &amp; Indiana</span></div>
+</footer>
