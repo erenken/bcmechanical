@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BcMechanical.Web/BcMechanical.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BcMechanical.Tests/BcMechanical.Tests.csproj" />
+  </Folder>
+</Solution>

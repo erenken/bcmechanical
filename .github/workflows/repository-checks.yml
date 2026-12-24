@@ -25,29 +25,42 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - name: Lint Markdown including GitHub instructions
         run: npx --yes markdownlint-cli2@0.25.0 '**/*.md' '.github/**/*.md' '!node_modules' '!**/node_modules/**'
-      - name: Verify local navigation and static assets
+      - name: Restore, build, test and publish
+        run: |
+          dotnet restore BcMechanical.slnx
+          dotnet build BcMechanical.slnx --configuration Release --no-restore
+          dotnet test BcMechanical.slnx --configuration Release --no-build
+          dotnet publish src/BcMechanical.Web/BcMechanical.Web.csproj --configuration Release --no-restore
+          test -f src/BcMechanical.Web/bin/Release/net11.0/publish/wwwroot/index.html
+          test -f src/BcMechanical.Web/bin/Release/net11.0/publish/wwwroot/staticwebapp.config.json
+      - name: Verify static application routes and assets
         run: |
           python3 - <<'PY'
-          from html.parser import HTMLParser
           from pathlib import Path
-          from urllib.parse import unquote, urlsplit
 
-          class Links(HTMLParser):
-              def handle_starttag(self, tag, attrs):
-                  for key, value in attrs:
-                      if key not in ("src", "href") or not value:
-                          continue
-                      url = urlsplit(value)
-                      if not url.scheme and not url.netloc and url.path:
-                          target = page.parent / unquote(url.path)
-                          if not target.is_file():
-                              raise SystemExit(f"{page}: missing {target}")
+          root = Path("src/BcMechanical.Web/wwwroot")
+          required = [
+              "index.html",
+              "staticwebapp.config.json",
+              "css/app.css",
+              "images/logo.png",
+              "images/examples/Journeyman1.jpg",
+              "images/projects/South-bend-regional-airport-front.jpg",
+          ]
+          for path in required:
+              if not (root / path).is_file():
+                  raise SystemExit(f"Missing static site asset: {path}")
 
-          for page in Path(".").glob("*.html"):
-              Links().feed(page.read_text(encoding="utf-8"))
+          pages = Path("src/BcMechanical.Web/Pages")
+          for route in ("Home.razor", "Projects.razor", "Examples.razor", "Contact.razor"):
+              if not (pages / route).is_file():
+                  raise SystemExit(f"Missing Blazor page: {route}")
           PY

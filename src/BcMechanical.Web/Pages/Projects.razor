@@ -1,0 +1,18 @@
+@page "/projects"
+@inject BcMechanical.Web.Services.ProjectDirectory ProjectDirectory
+
+<PageTitle>Projects | B.C. Mechanical</PageTitle>
+
+<section class="page-hero"><div class="page-width"><div class="section-kicker">Our work <span>—</span> Built around the needs of each place</div><h1>Work that keeps<br /><em>our region moving.</em></h1><p>From schools and hospitals to industrial facilities, we bring the right mechanical expertise to every project.</p></div></section>
+<section class="page-width section-pad project-page"><div class="section-heading"><div><div class="section-kicker">Selected projects</div><h2>Good work,<br /><em>close to home.</em></h2></div><p class="lead">A few of the organizations and places we’re proud to have worked with across Michigan and Indiana.</p></div>
+    <div class="project-grid">
+        @foreach (var project in ProjectDirectory.GetProjects())
+        {
+            <a class="project-card" href="@project.ImagePath" target="_blank" rel="noreferrer">
+                <div class="project-image"><img src="@project.ImagePath" alt="@project.Name" loading="lazy" /><span class="project-category">@project.Category</span><span class="project-open">↗</span></div>
+                <div class="project-caption"><h3>@project.Name</h3><span>View project image ↗</span></div>
+            </a>
+        }
+    </div>
+</section>
+<section class="cta-section"><div class="page-width cta-inner"><div><div class="section-kicker kicker-light">Have a project in mind?</div><h2>We’re ready<br /><em>to get to work.</em></h2></div><div><p>Let’s talk through the details, timing and what your facility needs.</p><a class="button button-lime" href="contact">Start a conversation <span>↗</span></a></div></div></section>
